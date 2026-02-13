@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Saloni ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+font-family:'Playfair Display',serif;
+background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+color:white;
+overflow-x:hidden;
+text-align:center;
+}
+
+/* Sections */
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:20px;
+opacity:0;
+transform:translateY(40px);
+transition:all 1.5s ease;
+position:relative;
+}
+section.visible{opacity:1;transform:translateY(0);}
+
+h1,h2{
+font-family:'Great Vibes',cursive;
+font-size:3rem;
+}
+
+/* Buttons */
+button{
+margin-top:25px;
+padding:15px 40px;
+border:none;
+border-radius:30px;
+font-size:18px;
+cursor:pointer;
+transition:all 0.3s ease;
+}
+.yes-btn{
+background:#ff4d6d;
+color:white;
+box-shadow:0 0 25px rgba(255,77,109,0.7);
+}
+.yes-btn:hover{transform:scale(1.1);}
+.no-btn{
+background:#ccc;
+color:#333;
+position:absolute;
+}
+
+/* Gallery */
+#gallery{
+background:linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url("photo1.jpeg") center/cover no-repeat;
+transition:background 2s ease;
+}
+
+.memory-card{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(15px);
+padding:25px;
+border-radius:25px;
+width:320px;
+margin-top:40px;
+box-shadow:0 0 30px rgba(255,255,255,0.3);
+animation:glow 3s infinite alternate;
+transition:all 1s ease;
+}
+@keyframes glow{
+0%{box-shadow:0 0 20px rgba(255,182,193,0.4);}
+100%{box-shadow:0 0 40px rgba(255,105,180,0.8);}
+}
+.memory-card img{
+width:100%;
+border-radius:20px;
+transition:all 1s ease;
+}
+.memory-card p{
+margin-top:18px;
+font-style:italic;
+font-size:1rem;
+opacity:0;
+transition:opacity 1s ease;
+}
+
+/* Typing */
+.typing{
+max-width:800px;
+line-height:1.8;
+margin-top:20px;
+font-size:1.1rem;
+backdrop-filter:blur(6px);
+padding:20px;
+border-radius:15px;
+}
+
+/* Floating hearts */
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+.heart{
+position:fixed;
+bottom:-20px;
+animation:floatUp 8s linear infinite;
+}
+
+/* Burst */
+.burst{
+position:fixed;
+font-size:25px;
+animation:burstAnim 1s ease forwards;
+}
+@keyframes burstAnim{
+0%{transform:scale(0);}
+50%{transform:scale(1.5);}
+100%{opacity:0;}
+}
+
+/* Ring */
+.ring-container{
+margin-top:40px;
+opacity:0;
+transform:scale(0);
+transition:all 1.5s ease;
+}
+.ring{
+font-size:80px;
+animation:shine 2s infinite alternate;
+}
+@keyframes shine{
+0%{filter:drop-shadow(0 0 5px gold);}
+100%{filter:drop-shadow(0 0 25px gold);}
+}
+.ring-container.show{
+opacity:1;
+transform:scale(1);
+}
+
+/* Ultimate screen */
+#ultimateCelebration{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(135deg,#ff4d6d,#ff99ac);
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:9999;
+opacity:0;
+pointer-events:none;
+transition:opacity 1.5s ease;
+}
+#ultimateCelebration.show{
+opacity:1;
+pointer-events:auto;
+}
+.big-yes{
+font-family:'Great Vibes',cursive;
+font-size:5rem;
+color:white;
+animation:pulse 2s infinite;
+}
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.1);}
+100%{transform:scale(1);}
+}
+
+/* Fireworks */
+.firework{
+position:fixed;
+font-size:30px;
+animation:explode 1s ease forwards;
+}
+@keyframes explode{
+0%{transform:scale(0);}
+50%{transform:scale(2);}
+100%{opacity:0;}
+}
+
+/* Rose petals */
+.petal{
+position:fixed;
+top:-50px;
+font-size:25px;
+animation:fall linear forwards;
+pointer-events:none;
+z-index:9998;
+}
+@keyframes fall{
+0%{transform:translateY(0) translateX(0) rotate(0deg);opacity:1;}
+100%{transform:translateY(110vh) translateX(50px) rotate(360deg);opacity:0.8;}
+}
+</style>
+</head>
+
+<body>
+
+<section id="page1" class="visible">
+<h1>Saloni, will you be my Valentine? ❤️</h1>
+<div style="position:relative;margin-top:40px;">
+<button class="yes-btn" onclick="goToGallery()">YES ❤️</button>
+<button class="no-btn" id="noBtn">NO 😒</button>
+</div>
+</section>
+
+<section id="gallery">
+<h2>Our Beautiful Memories 💕</h2>
+<div class="memory-card">
+<img id="slide" src="photo1.jpeg">
+<p id="caption"></p>
+</div>
+<button onclick="toggleMusic()">🔊 Music</button>
+<audio id="bgMusic" loop>
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_3b0b17b11c.mp3?filename=romantic-piano-110999.mp3">
+</audio>
+</section>
+
+<section id="words">
+<h2>My Heart Speaks 💌</h2>
+<div class="typing" id="typingText"></div>
+</section>
+
+<section id="final">
+<h1>Will you be my Valentine forever? ❤️</h1>
+<div class="ring-container" id="ring">
+<div class="ring">💍</div>
+</div>
+<button onclick="celebrate()">Forever Yours 💕</button>
+<p id="finalMessage" style="margin-top:20px;font-size:1.2rem;"></p>
+</section>
+
+<div id="ultimateCelebration">
+<div class="big-yes">She Said YES ❤️</div>
+</div>
+
+<script>
+
+/* Floating hearts */
+setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(15+Math.random()*20)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),8000);
+},1200);
+
+/* NO escape */
+const noBtn=document.getElementById("noBtn");
+document.addEventListener("mousemove",(e)=>{
+const rect=noBtn.getBoundingClientRect();
+const distance=Math.hypot(e.clientX-rect.left,e.clientY-rect.top);
+if(distance<100){
+noBtn.style.top=Math.random()*window.innerHeight+"px";
+noBtn.style.left=Math.random()*window.innerWidth+"px";
+}
+});
+
+/* YES click */
+function goToGallery(){
+document.getElementById("bgMusic").play();
+for(let i=0;i<20;i++){
+let burst=document.createElement("div");
+burst.className="burst";
+burst.innerHTML="💖";
+burst.style.left=Math.random()*100+"vw";
+burst.style.top=Math.random()*100+"vh";
+document.body.appendChild(burst);
+setTimeout(()=>burst.remove(),1000);
+}
+document.getElementById("gallery").classList.add("visible");
+document.getElementById("gallery").scrollIntoView({behavior:"smooth"});
+setTimeout(()=>document.getElementById("words").classList.add("visible"),2000);
+setTimeout(()=>{
+document.getElementById("final").classList.add("visible");
+setTimeout(()=>{
+document.getElementById("ring").classList.add("show");
+for(let i=0;i<25;i++){
+let sparkle=document.createElement("div");
+sparkle.className="burst";
+sparkle.innerHTML="✨";
+sparkle.style.left=Math.random()*100+"vw";
+sparkle.style.top=Math.random()*100+"vh";
+document.body.appendChild(sparkle);
+setTimeout(()=>sparkle.remove(),1000);
+}
+},1500);
+},4000);
+}
+
+/* Toggle music */
+function toggleMusic(){
+const music=document.getElementById("bgMusic");
+if(music.paused){music.play();}else{music.pause();}
+}
+
+/* Gallery */
+const photos=["photo1.jpeg","photo2.jpeg","photo3.jpeg","photo4.jpeg","photo5.jpeg"];
+const captions=[
+"This smile is my favorite place in the world ❤️",
+"Every moment with you becomes my best memory 💕",
+"Distance means nothing when hearts are connected 💌",
+"You are not just beautiful… you are my peace 🌸",
+"Forever feels right when I’m with you 💍"
+];
+let index=0;
+const img=document.getElementById("slide");
+const caption=document.getElementById("caption");
+const gallery=document.getElementById("gallery");
+function updateSlide(){
+img.style.opacity=0;
+caption.style.opacity=0;
+setTimeout(()=>{
+img.src=photos[index];
+gallery.style.background=
+`linear-gradient(rgba(0,0,0,0.6),rgba(0,0,0,0.6)),
+url(${photos[index]}) center/cover no-repeat`;
+caption.innerText=captions[index];
+img.style.opacity=1;
+img.style.transform="scale(1.05)";
+caption.style.opacity=1;
+},600);
+}
+setInterval(()=>{
+index=(index+1)%photos.length;
+updateSlide();
+},6000);
+caption.innerText=captions[0];
+caption.style.opacity=1;
+
+/* Typing (UNCHANGED) */
+const message=`Baby, you are the most beautiful soul I have ever known.
+Your smile lights up my darkest days, and your eyes hold a warmth that feels like home.
+Even though distance separates us, my trust in our love only grows stronger.
+Our relationship is not built on presence alone, but on belief, loyalty, and emotional connection.
+Long distance is not a weakness for us — it is proof of how deeply we care.
+No matter how many miles stand between us, my heart is always right there with you.
+You make my life brighter, calmer, and more meaningful.
+And I promise, my love for you will only grow stronger with time. ❤️`;
+let i=0;
+function typeWriter(){
+if(i<message.length){
+document.getElementById("typingText").innerHTML+=message.charAt(i);
+i++;
+setTimeout(typeWriter,35);
+}
+}
+typeWriter();
+
+/* Final celebration */
+function createPetal(){
+let petal=document.createElement("div");
+petal.className="petal";
+petal.innerHTML="🌹";
+petal.style.left=Math.random()*100+"vw";
+petal.style.animationDuration=(5+Math.random()*5)+"s";
+document.body.appendChild(petal);
+setTimeout(()=>petal.remove(),10000);
+}
+
+function celebrate(){
+document.getElementById("finalMessage").innerText="No matter the distance, my heart is always with you ❤️";
+document.getElementById("ultimateCelebration").classList.add("show");
+
+/* fireworks */
+for(let i=0;i<50;i++){
+let fw=document.createElement("div");
+fw.className="firework";
+fw.innerHTML="✨";
+fw.style.left=Math.random()*100+"vw";
+fw.style.top=Math.random()*100+"vh";
+document.body.appendChild(fw);
+setTimeout(()=>fw.remove(),1000);
+}
+
+/* extra hearts */
+for(let i=0;i<40;i++){
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="💖";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=(20+Math.random()*30)+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),8000);
+}
+
+/* rose petals */
+setInterval(createPetal,300);
+}
+
+</script>
+</body>
+</html>
